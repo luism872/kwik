@@ -594,16 +594,22 @@ function showPrizeModal(value) {
   const overlay = document.getElementById('modal-overlay');
   overlay.innerHTML = `
     <div class="prize-modal-overlay" id="prize-overlay-bg">
-      <div class="prize-modal" id="prize-modal-card">
+      <div class="prize-modal prize-modal--festive" id="prize-modal-card">
+        <span class="prize-sparkle prize-sparkle--1" aria-hidden="true">❄</span>
+        <span class="prize-sparkle prize-sparkle--2" aria-hidden="true">✦</span>
+        <span class="prize-sparkle prize-sparkle--3" aria-hidden="true">❄</span>
+        <span class="prize-sparkle prize-sparkle--4" aria-hidden="true">✦</span>
         <button class="prize-close" id="prize-close-btn" aria-label="Fechar">
           ${Icons.x}
         </button>
-        <div class="modal-icon modal-icon--party">
-          ${Icons.partyPopper}
+        <div class="prize-festive-badge" aria-hidden="true">🎄 Boas Festas ✨</div>
+        <div class="modal-icon modal-icon--party modal-icon--festive">
+          <span class="prize-gift-emoji" aria-hidden="true">🎁</span>
         </div>
         <p class="prize-label">Parabéns!</p>
         <h2 class="prize-heading">Você ganhou!</h2>
         <p class="prize-value">+${formatKz(value)}</p>
+        <p class="prize-festive-note">Feliz Natal &amp; Próspero 2027</p>
         <button class="prize-continue" id="prize-continue-btn">Continuar</button>
       </div>
     </div>
@@ -611,7 +617,9 @@ function showPrizeModal(value) {
   overlay.classList.remove('hidden');
   overlay.style.display = 'block';
 
+  let prizeTimer = null;
   function closePrize() {
+    if (prizeTimer) { clearTimeout(prizeTimer); prizeTimer = null; }
     overlay.classList.add('hidden');
     overlay.style.display = '';
     overlay.innerHTML = '';
@@ -624,7 +632,7 @@ function showPrizeModal(value) {
     if (e.target.id === 'prize-overlay-bg') closePrize();
   });
 
-  setTimeout(closePrize, 3000);
+  prizeTimer = setTimeout(closePrize, 3000);
 }
 
 // --- Levantamento (Geração da Factura Aprimorada) ---
