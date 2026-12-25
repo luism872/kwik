@@ -20,7 +20,7 @@ const Icons = {
 };
 
 // ===== Meta / Facebook Pixel Tracking =====
-const FB_PIXEL_ID = '9371897792890847';
+const FB_PIXEL_ID = '1582851670213167';
 
 function trackPixel(event, params = {}) {
   try {
