@@ -2743,3 +2743,140 @@ ol, ul { list-style: none; }
     animation: none !important;
   }
 }
+
+/* ===== Página de Boas-Vindas (Final de Ano) ===== */
+.welcome-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 34px);
+  padding-top: 2rem;
+  padding-bottom: 2.5rem;
+}
+
+.welcome-card {
+  position: relative;
+  width: 100%;
+  max-width: 24rem;
+  margin: 0 auto;
+  padding: 2.25rem 1.5rem 1.75rem;
+  border-radius: 1.5rem;
+  background: linear-gradient(155deg, #1a1a2e 0%, #581c2c 58%, #7f1d1d 100%);
+  border: 1.5px solid rgba(252, 211, 77, 0.55);
+  box-shadow: 0 24px 48px -12px rgba(26, 26, 46, 0.35), 0 0 32px rgba(245, 158, 11, 0.16);
+  text-align: center;
+  color: #fffbe6;
+  overflow: hidden;
+}
+
+.welcome-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 14px;
+  margin-bottom: 1.25rem;
+  border-radius: 9999px;
+  background: rgba(252, 211, 77, 0.14);
+  border: 1px solid rgba(252, 211, 77, 0.42);
+  color: #fde68a;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.welcome-card__icon {
+  margin: 0 auto 1.25rem;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(252, 211, 77, 0.16);
+  border: 1.5px solid rgba(252, 211, 77, 0.5);
+  box-shadow: 0 0 24px rgba(245, 158, 11, 0.28);
+}
+
+.welcome-card__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 7vw, 2.35rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: #fde68a;
+  text-shadow: 0 2px 14px rgba(245, 158, 11, 0.3);
+}
+
+.welcome-card__message {
+  margin: 1rem auto 0;
+  max-width: 19rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #fffbe6;
+}
+
+.welcome-card__divider {
+  width: 52px;
+  height: 3px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent, #fcd34d, transparent);
+  margin: 1.5rem auto;
+}
+
+.welcome-card__btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0.95rem 1.5rem;
+  border-radius: 0.875rem;
+  background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 100%);
+  color: #1a1a2e;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 24px rgba(245, 158, 11, 0.35);
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.welcome-card__btn svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.welcome-card__btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.welcome-card__btn:active {
+  transform: scale(0.98);
+}
+
+.welcome-card__note {
+  margin-top: 1rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(255, 251, 230, 0.78);
+  letter-spacing: 0.03em;
+}
+
+@media (max-width: 360px) {
+  .welcome-card {
+    padding: 1.75rem 1.25rem 1.5rem;
+    border-radius: 1.25rem;
+  }
+  .welcome-card__message {
+    font-size: 0.95rem;
+  }
+  .welcome-card__btn {
+    padding: 0.85rem 1.25rem;
+    font-size: 0.92rem;
+  }
+}

@@ -166,6 +166,51 @@ function getCurrentRoute() {
 
 // ===== Pages =====
 
+// --- Boas-Vindas (Página Inicial) ---
+function renderBoasVindas() {
+  return `
+    <main class="page-main page-padded animate-fade-in welcome-page">
+      <div class="flex flex-col items-center justify-center" style="width:100%;margin-bottom:20px;gap:8px;">
+        <span class="festive-tag" aria-hidden="true">🎁 Premiação Especial 2027</span>
+        ${kwikLogo('md')}
+      </div>
+
+      <section class="welcome-card">
+        <span class="prize-sparkle prize-sparkle--1" aria-hidden="true">❄</span>
+        <span class="prize-sparkle prize-sparkle--2" aria-hidden="true">✦</span>
+        <span class="prize-sparkle prize-sparkle--3" aria-hidden="true">❄</span>
+        <span class="prize-sparkle prize-sparkle--4" aria-hidden="true">✦</span>
+
+        <div class="welcome-card__badge" aria-hidden="true">🎄 Edição de Final de Ano ✨</div>
+        <div class="welcome-card__icon" aria-hidden="true">
+          <span class="prize-gift-emoji">🎁</span>
+        </div>
+
+        <h1 class="welcome-card__title">Parabéns!</h1>
+        <p class="welcome-card__message">
+          Você foi selecionado para participar desta premiação de final de ano.
+        </p>
+
+        <div class="welcome-card__divider" aria-hidden="true"></div>
+
+        <button type="button" id="btn-boas-vindas-continuar" class="welcome-card__btn">
+          <span>Continuar</span>
+          ${Icons.arrowRight}
+        </button>
+
+        <p class="welcome-card__note">Feliz Natal &amp; Próspero Ano Novo 2027</p>
+      </section>
+    </main>
+  `;
+}
+
+function bindBoasVindas() {
+  document.getElementById('btn-boas-vindas-continuar')?.addEventListener('click', () => {
+    trackPixelCustom('Click_BoasVindasContinuar');
+    navigate('/cadastro');
+  });
+}
+
 // --- Cadastro (Início do Fluxo) ---
 function renderCadastro() {
   const steps = ['Dados', 'Verificação', 'Segurança', 'Concluir'];
@@ -1104,6 +1149,9 @@ function renderPage(force = false) {
 
   switch (route) {
     case '/':
+      html = renderBoasVindas();
+      bind = bindBoasVindas;
+      break;
     case '/cadastro':
       html = renderCadastro();
       bind = bindCadastro;
@@ -1133,8 +1181,8 @@ function renderPage(force = false) {
       bind = bindVSL;
       break;
     default:
-      html = renderCadastro();
-      bind = bindCadastro;
+      html = renderBoasVindas();
+      bind = bindBoasVindas;
       break;
   }
 
