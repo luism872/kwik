@@ -171,7 +171,8 @@ function renderCadastro() {
   const steps = ['Dados', 'Verificação', 'Segurança', 'Concluir'];
   return `
     <main class="page-main page-padded animate-fade-in">
-      <div class="relative flex items-center justify-center" style="width:100%;margin-bottom:12px;">
+      <div class="flex flex-col items-center justify-center" style="width:100%;margin-bottom:12px;gap:8px;">
+        <span class="festive-tag" aria-hidden="true">🎁 Especial Natal &amp; Ano Novo 2027</span>
         ${kwikLogo('md')}
       </div>
       <ol class="stepper">

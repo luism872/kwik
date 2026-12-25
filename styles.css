@@ -2489,3 +2489,172 @@ ol, ul { list-style: none; }
   .heading-welcome { font-size: 2rem; }
   .heading-page    { font-size: 1.75rem; }
 }
+
+/* ===== Toque Natalício & Ano Novo 2027 (ultra-leve, CSS puro) ===== */
+.festive-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 12px;
+  background: linear-gradient(90deg, #1a1a2e 0%, #7f1d1d 50%, #1a1a2e 100%);
+  color: #fffbe6;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-align: center;
+  line-height: 1.25;
+  border-bottom: 1px solid rgba(245, 158, 11, 0.45);
+  position: relative;
+  z-index: 45;
+}
+
+.festive-banner strong {
+  color: #fcd34d;
+  font-weight: 700;
+}
+
+.festive-banner__icon {
+  font-size: 0.85rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.festive-lights {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  width: 100%;
+  height: 10px;
+  margin-bottom: -10px;
+  padding: 0 6px;
+  pointer-events: none;
+  position: relative;
+  z-index: 44;
+  overflow: hidden;
+}
+
+.festive-lights span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-top: -1px;
+  will-change: opacity;
+  animation: festiveTwinkle 2.4s ease-in-out infinite alternate;
+}
+
+.festive-lights span:nth-child(4n + 1) {
+  background: #f59e0b;
+  box-shadow: 0 1px 6px rgba(245, 158, 11, 0.75);
+}
+
+.festive-lights span:nth-child(4n + 2) {
+  background: #e63946;
+  box-shadow: 0 1px 6px rgba(230, 57, 70, 0.7);
+  animation-delay: 0.6s;
+}
+
+.festive-lights span:nth-child(4n + 3) {
+  background: #10b981;
+  box-shadow: 0 1px 6px rgba(16, 185, 129, 0.7);
+  animation-delay: 1.2s;
+}
+
+.festive-lights span:nth-child(4n + 4) {
+  background: #fde68a;
+  box-shadow: 0 1px 6px rgba(253, 230, 138, 0.8);
+  animation-delay: 1.8s;
+}
+
+@keyframes festiveTwinkle {
+  0% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+.festive-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, rgba(185, 28, 28, 0.08) 0%, rgba(245, 158, 11, 0.14) 100%);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #7f1d1d;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.festive-snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 40;
+}
+
+.flake {
+  position: absolute;
+  top: -24px;
+  font-style: normal;
+  line-height: 1;
+  user-select: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: festiveFall linear infinite;
+}
+
+.flake--1  { left: 4%;  font-size: 11px; color: #b91c1c; animation-duration: 13s; animation-delay: 0s;   }
+.flake--2  { left: 12%; font-size: 10px; color: #d97706; animation-duration: 16s; animation-delay: 2.5s; }
+.flake--3  { left: 22%; font-size: 12px; color: #ffffff; animation-duration: 14s; animation-delay: 5s;   text-shadow: 0 0 4px rgba(26,26,46,0.25); }
+.flake--4  { left: 34%; font-size: 10px; color: #059669; animation-duration: 18s; animation-delay: 1.5s; }
+.flake--5  { left: 48%; font-size: 9px;  color: #f59e0b; animation-duration: 15s; animation-delay: 6.5s; }
+.flake--6  { left: 62%; font-size: 12px; color: #ffffff; animation-duration: 17s; animation-delay: 3.5s; text-shadow: 0 0 4px rgba(26,26,46,0.25); }
+.flake--7  { left: 74%; font-size: 11px; color: #d97706; animation-duration: 13.5s; animation-delay: 0.8s; }
+.flake--8  { left: 85%; font-size: 10px; color: #b91c1c; animation-duration: 16.5s; animation-delay: 4s;   }
+.flake--9  { left: 93%; font-size: 12px; color: #ffffff; animation-duration: 14.5s; animation-delay: 2s;   text-shadow: 0 0 4px rgba(26,26,46,0.25); }
+.flake--10 { left: 97%; font-size: 9px;  color: #f59e0b; animation-duration: 19s; animation-delay: 7s;   }
+
+@keyframes festiveFall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.42;
+  }
+  85% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(16px, 105vh, 0) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .festive-banner {
+    font-size: 0.7rem;
+    padding: 6px 10px;
+    gap: 6px;
+  }
+  .festive-tag {
+    font-size: 0.65rem;
+    padding: 3px 10px;
+  }
+  .flake--4, .flake--5, .flake--6 {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festive-lights span,
+  .flake {
+    animation: none !important;
+  }
+  .festive-snow {
+    display: none;
+  }
+}
