@@ -867,7 +867,7 @@ function renderVSL() {
       <!-- VSL Video Container com VTurb SmartPlayer -->
       <div class="vsl-video-section">
         <div class="vsl-video-card">
-          <vturb-smartplayer id="vid-6af0d639ffe8f86276d8cdeb" class="vsl-smartplayer" style="display: block; margin: 0 auto; width: 100%;">
+          <vturb-smartplayer id="vid-6b2ef87137b29ee69683b1a0" class="vsl-smartplayer" style="display: block; margin: 0 auto; width: 100%;">
             <div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 177.77777777777777% 0 0; z-index: 0; background-color: black;"></div>
           </vturb-smartplayer>
         </div>
@@ -935,7 +935,7 @@ function bindVSL() {
   // Reinicia do zero sempre que a página é carregada
   resetVSL();
 
-  const scriptUrl = "https://scripts.converteai.net/f8fdf2b4-7ffe-495a-ad7a-db1f2add5e84/players/6af0d639ffe8f86276d8cdeb/v4/player.js";
+  const scriptUrl = "https://scripts.converteai.net/939c5851-b5ef-4b18-a3bf-f87c9dd6d479/players/6b2ef87137b29ee69683b1a0/v4/player.js";
   const existingScript = document.querySelector(`script[src="${scriptUrl}"]`);
   if (!existingScript) {
     const s = document.createElement("script");
@@ -1008,7 +1008,7 @@ function bindVSL() {
   window.addEventListener('message', messageHandler);
 
   // 2. Interação direta com o elemento do player de vídeo
-  const vturbEl = document.getElementById('vid-6af0d639ffe8f86276d8cdeb');
+  const vturbEl = document.getElementById('vid-6b2ef87137b29ee69683b1a0');
   if (vturbEl) {
     vturbEl.addEventListener('click', () => {
       setTimeout(onVideoStartRolling, 300);
